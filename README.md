@@ -44,7 +44,7 @@ Then open the local URL shown in your terminal (usually `http://localhost:5173`)
 
 ```
 src/
-├── App.jsx              # Routes (welcome page + search page)
+├── App.jsx               # Routes (welcome page + search page)
 ├── WelcomePage.css       # Welcome page styling + entrance animation
 ├── WeatherDashboard.jsx  # Search, autocomplete, fetching, weather display
 ├── WeatherDashboard.css  # Search page styling
