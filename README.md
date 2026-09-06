@@ -1,60 +1,66 @@
-# Weather Search (July 2026)
+# Weather Search (Juillet 2026)
 
-A small two-page weather app: a welcome screen leads into a city search page that shows live current-weather data — with a twist, the page's color theme automatically switches between a light and a dark mode depending on whether it's actually daytime or nighttime in the city you searched.
+Application météo à deux pages : un écran d'accueil menant à une page de
+recherche de ville, affichant la météo actuelle en temps réel — avec un
+thème clair/sombre qui s'adapte automatiquement selon qu'il fait jour ou
+nuit dans la ville recherchée.
 
-## Live Demo
+Démo en ligne : https://weather-search-app-beta.vercel.app/
 
-[Link](https://weather-search-app-beta.vercel.app/)
+## Documentation
 
-## Screenshots
+- LICENSE : licence du projet
 
-![Welcome page](screenshots/welcome.png)
-![Weather results - day mode](screenshots/weather-light.png)
-![Weather results - night mode](screenshots/weather-dark.png)
+## Aperçu
 
-## Features
+![Page d'accueil](screenshots/welcome.png)
+![Résultats météo - mode clair](screenshots/weather-light.png)
+![Résultats météo - mode sombre](screenshots/weather-dark.png)
 
-- **City search with autocomplete** — start typing a city name and a debounced dropdown suggests real matching cities (avoids spamming the API on every keystroke; only fetches ~300ms after you stop typing).
-- **Day/night auto-theming** — the app reads the `is_day` field from the weather API for the searched city and automatically switches the entire color palette between a soft light mode and a dark mode, so the UI reflects the real conditions in that city right now.
-- **Current weather display** — temperature, wind speed and direction, and a weather icon that maps the API's weather code to an emoji.
-- **Client-side routing** — a dedicated welcome page and search page, navigated via React Router without full page reloads.
-- **Robust error handling** — distinguishes between "city not found" and a genuine network failure, with appropriate messaging for each.
-- **Entrance animation** — the welcome page's heading and button fade in with a staggered delay.
+## Fonctionnalités
 
-## Built With
+- **Recherche de ville avec autocomplétion** — suggestions de villes en
+  temps réel avec debounce (évite de solliciter l'API à chaque frappe ;
+  requête envoyée ~300ms après l'arrêt de la saisie).
+- **Thème jour/nuit automatique** — le champ `is_day` renvoyé par l'API
+  détermine si le thème de la page passe en mode clair ou sombre, reflétant
+  les conditions réelles dans la ville recherchée.
+- **Affichage météo** — température, vitesse et direction du vent, icône
+  météo générée à partir du code météo de l'API.
+- **Navigation côté client** — page d'accueil et page de recherche via
+  React Router, sans rechargement complet.
+- **Gestion des erreurs** — distinction entre "ville introuvable" et échec
+  réseau, avec un message adapté à chaque cas.
+- **Animation d'entrée** — apparition en fondu et décalage du titre et du
+  bouton sur la page d'accueil.
 
-- [React](https://react.dev/) — UI library, function components + hooks
-- [React Router](https://reactrouter.com/) — client-side routing between pages
-- [Vite](https://vitejs.dev/) — build tool / dev server
-- [Open-Meteo](https://open-meteo.com/) — free weather & geocoding API, no API key required
-- Plain CSS with custom properties (CSS variables) for the theming system
+## Stack technique
 
-## Running Locally
+- React + Vite
+- React Router
+- Open-Meteo (API météo et géocodage, gratuite, sans clé)
+- CSS avec variables personnalisées (thème clair/sombre)
+
+## Lancer le projet en local
+
+Prérequis : Node 20+.
 
 ```bash
-git clone https://github.com/bianca574/weather-search
-cd weather-search
 npm install
 npm run dev
 ```
 
-Then open the local URL shown in your terminal (usually `http://localhost:5173`).
+Aucune variable d'environnement n'est nécessaire — l'application est
+entièrement côté client, sans backend.
 
-## Project Structure
+## Build
 
-```
-src/
-├── App.jsx               # Routes (welcome page + search page)
-├── WelcomePage.css       # Welcome page styling + entrance animation
-├── WeatherDashboard.jsx  # Search, autocomplete, fetching, weather display
-├── WeatherDashboard.css  # Search page styling
-├── theme.css             # Shared color variables + light/dark mode
+```bash
+npm run build
 ```
 
-## What I Learned
+## Lint
 
-This was my first React project, built while learning the fundamentals: components, props, state, controlled forms, `useEffect` and data fetching, lifting state up, Context, `useRef`, and custom hooks. Building the autocomplete search in particular meant learning about debouncing and race conditions when multiple API requests can resolve out of order.
-
-## License
-
-All rights reserved.
+```bash
+npm run lint
+```
